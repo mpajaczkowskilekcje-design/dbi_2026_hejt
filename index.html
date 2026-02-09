@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz: Leniwy Detektyw</title>
+    <title>Quiz: Stop Hejtowi!</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
@@ -13,54 +13,54 @@
         #qrcode img { margin: 0 auto; border: 12px solid white; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+<body class="bg-rose-50 min-h-screen font-sans text-slate-900">
 
     <div class="max-w-2xl mx-auto py-8 px-4">
         <!-- Nagłówek lekcyjny -->
         <div class="text-center mb-8">
-            <div class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
-                Dzień Bezpiecznego Internetu
+            <div class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
+                Edukacja Antyhejtowa
             </div>
-            <h1 class="text-3xl font-extrabold text-slate-800 mb-2">🕵️‍♂️ Leniwy Detektyw</h1>
-            <p class="text-slate-500">Co Marek zostawił w sieci? Sprawdźmy!</p>
+            <h1 class="text-3xl font-extrabold text-slate-800 mb-2">🚫 Reaguj na Hejt</h1>
+            <p class="text-slate-500">Sprawdź, czy wiesz jak radzić sobie z nienawiścią w sieci.</p>
         </div>
 
         <!-- Ekran Startowy -->
-        <div id="start-screen" class="bg-white rounded-3xl shadow-xl shadow-indigo-100/50 p-8 text-center border border-slate-100">
-            <div class="bg-indigo-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span class="text-4xl">🔍</span>
+        <div id="start-screen" class="bg-white rounded-3xl shadow-xl shadow-rose-100/50 p-8 text-center border border-rose-100">
+            <div class="bg-rose-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="text-4xl">🤝</span>
             </div>
-            <h2 class="text-2xl font-bold mb-4">Analiza śladów cyfrowych</h2>
+            <h2 class="text-2xl font-bold mb-4">Hejt to nie opinia</h2>
             <p class="mb-8 text-slate-600 leading-relaxed">
-                Na podstawie materiałów NASK spróbujemy wyciągnąć wnioski z aktywności Marka. Czy dasz radę go "namierzyć"?
+                Czy potrafisz odróżnić krytykę od hejtu? Wiesz, co zrobić, gdy widzisz agresję w sieci? Rozwiąż quiz i zostań świadomym internautą.
             </p>
             
             <div class="space-y-4">
-                <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-2xl text-lg shadow-lg shadow-indigo-200 transition-all">
-                    Rozpocznij test
+                <button onclick="startQuiz()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-8 rounded-2xl text-lg shadow-lg shadow-rose-200 transition-all">
+                    Rozpocznij quiz
                 </button>
-                <button onclick="toggleQR()" class="w-full bg-white border-2 border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-slate-50 font-semibold py-3 px-8 rounded-2xl transition-all">
-                    Pokaż QR (dla nauczyciela)
+                <button onclick="toggleQR()" class="w-full bg-white border-2 border-slate-200 text-slate-600 hover:border-rose-200 hover:bg-rose-50 font-semibold py-3 px-8 rounded-2xl transition-all">
+                    Pokaż QR dla klasy
                 </button>
             </div>
 
             <div id="qr-modal" class="hidden mt-8 p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
-                <p class="mb-4 text-sm font-bold text-slate-500 uppercase">Uczniowie, skanujcie tutaj:</p>
+                <p class="mb-4 text-sm font-bold text-slate-500 uppercase">Zeskanuj, aby dołączyć:</p>
                 <div id="qrcode"></div>
-                <p class="mt-4 text-[10px] text-slate-400">Adres: <span id="current-url" class="break-all font-mono"></span></p>
+                <p class="mt-4 text-[10px] text-slate-400 font-mono" id="current-url"></p>
             </div>
         </div>
 
         <!-- Kontener Pytań -->
         <div id="quiz-container" class="hidden space-y-4">
-            <div class="bg-white rounded-3xl shadow-xl p-6 border border-slate-100">
+            <div class="bg-white rounded-3xl shadow-xl p-6 border border-rose-100">
                 <div id="progress-container" class="mb-6">
                     <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-2 uppercase tracking-widest">
-                        <span id="progress-text">Analiza: 1 / 7</span>
+                        <span id="progress-text">Pytanie: 1 / 6</span>
                         <span id="percent-text">0%</span>
                     </div>
                     <div class="h-1.5 w-full bg-slate-100 rounded-full">
-                        <div id="progress-bar" class="h-1.5 bg-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="progress-bar" class="h-1.5 bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
 
@@ -74,26 +74,26 @@
                 <div id="feedback" class="mt-8 p-5 rounded-2xl hidden animate-in fade-in zoom-in duration-300">
                     <p id="feedback-text" class="text-sm leading-relaxed"></p>
                     <button onclick="nextQuestion()" class="w-full mt-6 bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-slate-800 transition-colors">
-                        Następny ślad ➡️
+                        Dalej ➡️
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Ekran Końcowy -->
-        <div id="result-screen" class="hidden bg-white rounded-3xl shadow-xl p-8 text-center border border-slate-100">
-            <div class="text-6xl mb-4" id="final-emoji">🕵️‍♂️</div>
-            <h2 class="text-2xl font-bold mb-2">Raport detektywa</h2>
-            <p id="final-score" class="text-4xl font-black text-indigo-600 mb-6">0 / 7</p>
+        <div id="result-screen" class="hidden bg-white rounded-3xl shadow-xl p-8 text-center border border-rose-100">
+            <div class="text-6xl mb-4" id="final-emoji">🛡️</div>
+            <h2 class="text-2xl font-bold mb-2">Twój wynik</h2>
+            <p id="final-score" class="text-4xl font-black text-rose-600 mb-6">0 / 6</p>
             
-            <div class="bg-indigo-50 p-5 rounded-2xl text-left mb-8">
-                <p class="text-indigo-900 text-sm leading-relaxed">
-                    <strong>Lekcja:</strong> Marek nie wiedział, że zostawia tyle informacji. Teraz Ty już wiesz. Zanim coś opublikujesz, zastanów się, czy Twój "Leniwy Detektyw" nie dowie się o Tobie zbyt wiele.
+            <div class="bg-rose-50 p-5 rounded-2xl text-left mb-8 border-l-4 border-rose-500">
+                <p class="text-rose-900 text-sm leading-relaxed">
+                    <strong>Pamiętaj:</strong> Słowa w internecie mają taką samą wagę jak te wypowiedziane prosto w twarz. Jeśli jesteś świadkiem hejtu – reaguj, nie bądź "biernym widzem". Możesz zgłosić to moderatorom, nauczycielom lub na stronie dyzurnet.pl.
                 </p>
             </div>
             
-            <button onclick="location.reload()" class="text-indigo-600 font-bold hover:underline">
-                Spróbuj ponownie
+            <button onclick="location.reload()" class="text-rose-600 font-bold hover:underline">
+                Zagraj jeszcze raz
             </button>
         </div>
     </div>
@@ -101,46 +101,40 @@
     <script>
         const questions = [
             {
-                q: "Marek szukał w Google: 'najlepsze ścieżki rowerowe w okolicach Warszawy'. Czego dowiedział się o nim system?",
-                options: ["Nic, wyszukiwanie jest zawsze prywatne.", "Gdzie Marek przebywa i że planuje wycieczkę rowerową.", "Jaki kolor roweru ma Marek.", "Nic, bo Marek nie był zalogowany."],
+                q: "Ktoś napisał pod Twoim zdjęciem: 'Strasznie brzydka koszulka, usuń to'. Czy to jest hejt?",
+                options: ["Nie, to tylko szczera opinia.", "Tak, bo celem jest sprawienie przykrości i upokorzenie.", "Nie, dopóki nie używa wulgaryzmów.", "Tak, bo każdy komentarz o ubraniach to hejt."],
                 correct: 1,
-                info: "Logi wyszukiwania budują Twój profil zainteresowań i przybliżoną lokalizację."
+                info: "Hejt to celowe działanie mające na celu obrażenie lub ośmieszenie kogoś. Nawet bez wulgaryzmów może być bolesny."
             },
             {
-                q: "Marek wrzucił zdjęcie roweru w garażu. Nie wyłączył geolokalizacji. Co ryzykuje?",
-                options: ["Nic, zdjęcie będzie miało tylko ładniejszy opis.", "Złodziej może odczytać z metadanych zdjęcia dokładny adres garażu.", "Bateria w telefonie szybciej padnie.", "Zdjęcie szybciej się załaduje."],
-                correct: 1,
-                info: "Dane EXIF w plikach zdjęć często zawierają dokładne współrzędne GPS miejsca wykonania zdjęcia."
-            },
-            {
-                q: "Marek polubił 5 sklepów z elektroniką. Jak zareagują algorytmy reklamowe?",
-                options: ["Wyślą mu kody rabatowe pocztą.", "Będą mu wyświetlać więcej reklam gadżetów i podzespołów IT.", "Zablokują mu inne reklamy.", "Usuną jego polubienia po tygodniu."],
-                correct: 1,
-                info: "Twoje lajki to darmowa informacja dla firm o tym, co chcesz w przyszłości kupić."
-            },
-            {
-                q: "Logowanie do gry przez konto Facebook. Co zyskuje twórca gry?",
-                options: ["Tylko Twój adres e-mail.", "Nic, to tylko ułatwienie dla gracza.", "Dostęp do danych profilowych i informację o tym, jak długo grasz.", "Możliwość pisania postów w Twoim imieniu."],
+                q: "Widzisz, że na grupie klasowej wszyscy wyśmiewają jednego kolegę. Co robi 'bierny widz'?",
+                options: ["Próbuje bronić kolegi.", "Zgłasza sprawę nauczycielowi.", "Tylko obserwuje i nie reaguje, co utwierdza hejterów w przekonaniu, że mają rację.", "Opuszcza grupę bez słowa."],
                 correct: 2,
-                info: "Mechanizm SSO (Single Sign-On) to wymiana Twoich danych osobowych za wygodę logowania."
+                info: "Brak reakcji to ciche przyzwolenie. Hejterzy czują się silniejsi, gdy nikt im się nie sprzeciwia."
             },
             {
-                q: "Posty Marka pojawiają się najczęściej o 1:00 w nocy. Jaki to wniosek dla detektywa?",
-                options: ["Marek pracuje na nocną zmianę.", "Pozwala to poznać rytm dobowy Marka i czas jego aktywności.", "Marek ma darmowy internet w nocy.", "Marek mieszka w innej strefie czasowej."],
-                correct: 1,
-                info: "Meta-informacja o czasie publikacji mówi bardzo dużo o Twojej rutynie i nawykach."
+                q: "Czy hejtowanie w internecie jest karalne w Polsce?",
+                options: ["Nie, w internecie panuje pełna wolność słowa.", "Tylko jeśli hejtujemy polityków.", "Tak, zniesławienie i znieważenie to przestępstwa, za które można odpowiedzieć przed sądem.", "Tak, ale tylko jeśli hejter ma ukończone 18 lat."],
+                correct: 2,
+                info: "Prawo obowiązuje także w sieci. Policja potrafi ustalić tożsamość nawet 'anonimowych' autorów."
             },
             {
-                q: "Relacja 'na żywo' z trasy rowerowej 40 km od domu. Co to za sygnał?",
-                options: ["Że Marek jest świetnym sportowcem.", "Że dom Marka jest teraz pusty i można go okraść.", "Że Marek ma dobry zasięg LTE.", "Że Marek lubi się chwalić."],
+                q: "Jaka jest najlepsza pierwsza reakcja na hejt skierowany bezpośrednio do Ciebie?",
+                options: ["Odpowiedzieć takimi samymi wyzwiskami.", "Zablokować hejtera, zabezpieczyć dowody (screeny) i nie wchodzić w dyskusję.", "Prosić hejtera, żeby przestał.", "Usunąć wszystkie swoje konta w mediach społecznościowych."],
                 correct: 1,
-                info: "Publikowanie relacji w czasie rzeczywistym poza domem to publiczne ogłoszenie, że budynek nie jest strzeżony."
+                info: "Kłótnia tylko nakręca hejtera ('don't feed the troll'). Blokada i screeny to najskuteczniejsza broń."
             },
             {
-                q: "Marek wrzucił zdjęcie biletu na koncert z widocznym kodem kreskowym. Co się może stać?",
-                options: ["Ktoś może polubić jego gust muzyczny.", "Ktoś może skopiować kod i wejść na koncert przed Markiem.", "Bilet straci ważność od razu.", "Zdjęcie zostanie zablokowane za prawa autorskie."],
+                q: "Czym różni się konstruktywna krytyka od hejtu?",
+                options: ["Krytyka jest zawsze długa, a hejt krótki.", "Hejt atakuje osobę, a krytyka odnosi się do konkretnego zachowania lub pracy i ma pomóc coś poprawić.", "Nie ma żadnej różnicy.", "Krytykę piszą tylko dorośli."],
                 correct: 1,
-                info: "Kody QR i kreskowe na biletach są unikalne. Ich upublicznienie to jak oddanie biletu obcej osobie."
+                info: "Krytyka: 'Ten film ma za cichy dźwięk'. Hejt: 'Jesteś beznadziejny, nie nagrywaj więcej'."
+            },
+            {
+                q: "Gdzie możesz zgłosić nielegalne treści lub skrajną agresję w sieci?",
+                options: ["Tylko do rodziców.", "Nigdzie, trzeba czekać aż administrator sam usunie.", "Do serwisu Dyżurnet.pl (zespół reagujący na incydenty w sieci).", "Na policję, ale tylko osobiście w mundurze."],
+                correct: 2,
+                info: "Dyżurnet.pl to polski punkt kontaktowy, który przyjmuje zgłoszenia o szkodliwych i nielegalnych treściach."
             }
         ];
 
@@ -160,8 +154,8 @@
                     text: currentUrl,
                     width: 180,
                     height: 180,
-                    colorDark : "#4f46e5",
-                    colorLight : "#f8fafc"
+                    colorDark : "#e11d48",
+                    colorLight : "#fff1f2"
                 });
                 qrShown = true;
             }
@@ -177,7 +171,7 @@
             const q = questions[currentQ];
             const progress = ((currentQ + 1) / questions.length) * 100;
             
-            document.getElementById('progress-text').innerText = `Analiza: ${currentQ + 1} / ${questions.length}`;
+            document.getElementById('progress-text').innerText = `Pytanie: ${currentQ + 1} / ${questions.length}`;
             document.getElementById('percent-text').innerText = `${Math.round(progress)}%`;
             document.getElementById('progress-bar').style.width = `${progress}%`;
             document.getElementById('question-text').innerText = q.q;
@@ -187,7 +181,7 @@
             
             q.options.forEach((opt, index) => {
                 const btn = document.createElement('button');
-                btn.className = "card w-full bg-white border border-slate-200 p-4 rounded-2xl text-left hover:border-indigo-400 hover:bg-indigo-50/50 transition-all text-sm font-semibold text-slate-700 shadow-sm";
+                btn.className = "card w-full bg-white border border-slate-200 p-4 rounded-2xl text-left hover:border-rose-400 hover:bg-rose-50/50 transition-all text-sm font-semibold text-slate-700 shadow-sm";
                 btn.innerText = opt;
                 btn.onclick = () => checkAnswer(index);
                 optionsDiv.appendChild(btn);
@@ -207,11 +201,11 @@
             if(index === q.correct) {
                 score++;
                 feedback.className = "mt-8 p-5 rounded-2xl bg-emerald-50 text-emerald-900 border border-emerald-100 block";
-                feedbackText.innerHTML = `<span class="font-bold">✅ Dobry wniosek!</span><br>${q.info}`;
+                feedbackText.innerHTML = `<span class="font-bold">✅ Słuszna postawa!</span><br>${q.info}`;
                 btns[index].classList.add('border-emerald-500', 'bg-emerald-50');
             } else {
                 feedback.className = "mt-8 p-5 rounded-2xl bg-rose-50 text-rose-900 border border-rose-100 block";
-                feedbackText.innerHTML = `<span class="font-bold">❌ Błędny trop...</span><br>${q.info}`;
+                feedbackText.innerHTML = `<span class="font-bold">❌ Nie do końca...</span><br>${q.info}`;
                 btns[index].classList.add('border-rose-500', 'bg-rose-50');
             }
         }
@@ -231,8 +225,8 @@
             screen.classList.remove('hidden');
             document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
             
-            if(score === questions.length) document.getElementById('final-emoji').innerText = "🏆";
-            else if(score >= 5) document.getElementById('final-emoji').innerText = "🥈";
+            if(score === questions.length) document.getElementById('final-emoji').innerText = "🛡️";
+            else if(score >= 4) document.getElementById('final-emoji').innerText = "💪";
         }
     </script>
 </body>
